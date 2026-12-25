@@ -15,6 +15,7 @@ Read the skill for the task before starting it, even if your tools don't load sk
 |---|---|
 | Add or change database tables, migrations, CRUD or query APIs | [autoquery](.claude/skills/autoquery/SKILL.md) |
 | Create, protect, call or test any other API | [servicestack-api](.claude/skills/servicestack-api/SKILL.md) |
+| Send emails, or run slow, retryable or scheduled work | [servicestack-jobs](.claude/skills/servicestack-jobs/SKILL.md) |
 | Load or save data, forms, grids and auth in React | [servicestack-react](.claude/skills/servicestack-react/SKILL.md) |
 
 This guide overrides the skills. In particular:
@@ -23,6 +24,8 @@ This guide overrides the skills. In particular:
 - Tables derive from `SaasAuditBase`, not `AuditBase`. Leave out the `[AutoApply]` audit attributes, as the connection sets audit columns and there is no soft delete
 - Tables owned by an organization implement `IHasWorkspaceId`, and their APIs implement `IRequireWorkspace`. See [Database connections](#database-connections)
 - Use AutoQuery CRUD only for administrator APIs that don't bypass a domain invariant. Give other APIs an explicit `[Route]`
+- Jobs open connections as described in [Database connections](#database-connections), never with `dbFactory.OpenDbConnectionAsync()`
+- Store uploaded files with `files.ForWorkspace(workspaceId)`, following [FileStorageServices.cs](MyApp.ServiceInterface/FileStorageServices.cs)
 - Platform roles are `Admin`, `Support` and `BillingAdmin`, there is no `Employee` or `Manager`. Organization roles are checked by the service, not with `[ValidateHasRole]`
 - Development users are `admin@email.com`, `support@email.com` and `billing@email.com` with those roles, and `test@email.com` without any. Their password is `p@55wOrd`
 

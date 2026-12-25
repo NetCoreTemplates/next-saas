@@ -24,6 +24,7 @@ services.AddAuthentication(options =>
     {
         // APIs answer 401 and 403 instead of redirecting to the sign-in page
         cookie.DisableRedirectsForApis();
+        cookie.AccessDeniedPath = "/Identity/Account/AccessDenied";
         cookie.Cookie.HttpOnly = true;
         cookie.Cookie.SameSite = SameSiteMode.Lax;
         cookie.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
