@@ -7,6 +7,25 @@ Read [README.md](README.md) for setup and operator workflows, and the [database 
 The canonical product documentation is the published docs hub, whose source lives in a separate
 repository. Keep it in sync with every change; see [Documentation](#documentation).
 
+## Skills
+
+Read the skill for the task before starting it, even if your tools don't load skills automatically:
+
+| Task | Skill |
+|---|---|
+| Add or change database tables, migrations, CRUD or query APIs | [autoquery](.claude/skills/autoquery/SKILL.md) |
+| Create, protect, call or test any other API | [servicestack-api](.claude/skills/servicestack-api/SKILL.md) |
+| Load or save data, forms, grids and auth in React | [servicestack-react](.claude/skills/servicestack-react/SKILL.md) |
+
+This guide overrides the skills. In particular:
+
+- There are no Bookings or `TestApp.cs`. Follow the APIs in [SaasPlatform.cs](MyApp.ServiceModel/SaasPlatform.cs) and the existing tests in `MyApp.Tests`
+- Tables derive from `SaasAuditBase`, not `AuditBase`. Leave out the `[AutoApply]` audit attributes, as the connection sets audit columns and there is no soft delete
+- Tables owned by an organization implement `IHasWorkspaceId`, and their APIs implement `IRequireWorkspace`. See [Database connections](#database-connections)
+- Use AutoQuery CRUD only for administrator APIs that don't bypass a domain invariant. Give other APIs an explicit `[Route]`
+- Platform roles are `Admin`, `Support` and `BillingAdmin`, there is no `Employee` or `Manager`. Organization roles are checked by the service, not with `[ValidateHasRole]`
+- Development users are `admin@email.com`, `support@email.com` and `billing@email.com` with those roles, and `test@email.com` without any. Their password is `p@55wOrd`
+
 ## Product boundary
 
 This template is for subscription SaaS and API products. It includes workspaces, memberships, plans, quotas, usage, Stripe subscriptions, API keys, customer self-service, and administration.
