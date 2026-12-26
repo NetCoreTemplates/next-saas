@@ -213,6 +213,22 @@ dotnet watch
 
 ASP.NET Core listens on `https://localhost:5001` and starts/proxies the Next.js development server.
 
+<!-- sync:run-app -->
+### Running the App
+
+`dotnet watch` is for developers. AI Agents should run the App in the background from the `MyApp` folder with `dotnet run`, as stopping `dotnet watch` can leave the App running:
+
+```bash
+dotnet run > /tmp/myapp.log 2>&1 &
+until curl -ksfo /dev/null https://localhost:5001/up || ! kill -0 $!; do sleep 1; done    # Wait until it's ready
+```
+
+- If it stops instead, check the log for errors
+- Stop it and run it again after changing C# code. New APIs return a 404 until the App is restarted, even with hot reload
+- If port 5001 is already in use, the user may be running the App. Ask before stopping it
+- Stop the App when you're finished
+<!-- /sync:run-app -->
+
 Frontend validation:
 
 ```bash
