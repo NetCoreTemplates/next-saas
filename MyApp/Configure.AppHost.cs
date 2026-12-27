@@ -37,7 +37,7 @@ public class AppHost() : AppHostBase("Acme"), IHostingStartup
     // request builds reproducible when GitHub correctly withholds repository secrets.
     public static void RegisterKey()
     {
-        const string ossLicense = "OSS BSD-3-Clause 2026 https://github.com/ServiceStack/ServiceStack O/YkmuxTrsTH+YGs8I9+/ipPvS5c8YIvTBsxtfB5bzusvWEclq+tyFbI54K152sn5sv2Z2q1IH6JerY0l76YhIxmCyuz5q99my5T2zUNl4IRuFHfO7226sPIOxH6G4+X82k2JHL+O0wJzqrpLN52+z17SZK95tkfdKkx6b+79c4=";
+        const string ossLicense = "OSS BSD-3-Clause 2027 https://github.com/ServiceStack/ServiceStack grD8v0jjGY6WK73ab1VQnF6LEQRhfsqUUc+KcR2AXxMhOzLtIHkPqNWN0zss3FUKbuQ+9cPrY8QzA0lHNAzwL9izxfwP8xKhxGb/UENQI7cptBdqSs3IIa1wezUiOVlQUJChYqsl2BVxlzQxGv4bh1PSq72dQA6EopjWSNPa6xQ=";
         var configuredLicense = Environment.GetEnvironmentVariable("SERVICESTACK_LICENSE");
         ServiceStack.Licensing.RegisterLicense(
             string.IsNullOrWhiteSpace(configuredLicense) ? ossLicense : configuredLicense);
